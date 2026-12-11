@@ -111,7 +111,7 @@ function render(){
  document.getElementById("budgetInputs").innerHTML=categories.map((x,i)=>'<div class="edit-grid"><label for="budget-'+i+'">'+x.name+'</label><input id="budget-'+i+'" type="number" min="0" step="5000" value="'+x.budget+'" data-index="'+i+'"></div>').join("");
  document.querySelectorAll("#budgetInputs input").forEach(input=>input.addEventListener("input",e=>{categories[Number(e.target.dataset.index)].budget=Math.max(0,Number(e.target.value)||0);renderKeepFocus(e.target.id,e.target.value)}));
 }
-function renderKeepFocus(id,value){render();const el=document.getElementById(id);if(el){el.focus();el.value=value;el.setSelectionRange?.(String(value).length,String(value).length)}}
+function renderKeepFocus(id,value){render();const el=document.getElementById(id);if(el){el.focus();el.value=value}}
 document.getElementById("totalBudget").addEventListener("input",render);
 document.getElementById("month").addEventListener("change",render);
 document.getElementById("reset").addEventListener("click",()=>{categories=initialCategories.map(x=>({...x}));document.getElementById("totalBudget").value=initialTotal;render()});
