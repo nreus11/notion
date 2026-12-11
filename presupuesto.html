@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0b0d11">
+<title>Presupuesto | Financial Control</title>
+<style>
+:root{color-scheme:dark;--bg:#0b0d11;--panel:#141820;--panel2:#191f29;--line:#252d39;--text:#f3f5f7;--muted:#929baa;--green:#55d6a0;--yellow:#f2c66d;--red:#ff737d;--blue:#83a9ff}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 15% -10%,#1a2a28 0,transparent 35%),var(--bg);color:var(--text);font:15px/1.5 Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+.wrap{max-width:1180px;margin:auto;padding:34px 24px 64px}.top{display:flex;align-items:center;justify-content:space-between;gap:18px;margin-bottom:28px}.eyebrow{font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);font-weight:700}.brand{font-size:25px;font-weight:700;letter-spacing:-.04em;margin:2px 0}.brand span{color:var(--green)}.sub{color:var(--muted);font-size:13px}.month{background:var(--panel);color:var(--text);border:1px solid var(--line);border-radius:12px;padding:11px 13px;font:inherit}
+h2{font-size:17px;letter-spacing:-.02em;margin:0 0 16px}.hero{background:linear-gradient(135deg,#18251f,#151b22 65%,#171d27);border:1px solid #2a3b34;border-radius:22px;padding:26px;margin-bottom:18px;position:relative;overflow:hidden}.hero:after{content:"";position:absolute;width:280px;height:280px;border-radius:50%;right:-100px;top:-160px;background:#55d6a012;pointer-events:none}.hero-top{display:flex;justify-content:space-between;gap:20px;align-items:flex-start}.hero-label{color:#b5c5bd;font-size:13px}.hero-value{font-size:clamp(34px,5vw,52px);font-weight:750;letter-spacing:-.055em;margin:5px 0 4px}.hero-note{color:#a8b4af;font-size:13px}.pill{display:inline-flex;align-items:center;gap:7px;border:1px solid #315443;background:#173226;color:var(--green);padding:7px 11px;border-radius:999px;font-size:12px;white-space:nowrap}.dot{width:7px;height:7px;border-radius:50%;background:currentColor}.track{height:9px;background:#303a3b;border-radius:20px;overflow:hidden;margin:22px 0 9px}.fill{height:100%;width:0;background:linear-gradient(90deg,#43bd8a,#8be2b7);border-radius:20px;transition:width .25s}.track-meta{display:flex;justify-content:space-between;color:#b8c4bf;font-size:12px}.metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-bottom:30px}.metric,.panel{background:var(--panel);border:1px solid var(--line);border-radius:17px;padding:18px}.metric-label{color:var(--muted);font-size:12px}.metric-value{font-size:24px;font-weight:680;letter-spacing:-.035em;margin-top:6px}.metric-foot{color:var(--muted);font-size:11px;margin-top:3px}.positive{color:var(--green)}.warning{color:var(--yellow)}.negative{color:var(--red)}.section-head{display:flex;align-items:end;justify-content:space-between;gap:16px;margin:28px 0 14px}.section-head p{margin:0;color:var(--muted);font-size:12px}.layout{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(260px,.8fr);gap:16px}.category-list{display:grid;gap:11px}.category{background:var(--panel);border:1px solid var(--line);border-radius:15px;padding:15px 16px}.cat-head{display:flex;justify-content:space-between;gap:14px;align-items:center}.cat-name{font-weight:600}.cat-numbers{font-size:12px;color:var(--muted);text-align:right}.bar{height:7px;background:#2b323e;border-radius:20px;overflow:hidden;margin:12px 0 8px}.bar>i{display:block;height:100%;border-radius:20px;background:var(--green);width:0}.cat-foot{display:flex;justify-content:space-between;gap:12px;color:var(--muted);font-size:11px}.cat-foot strong{font-weight:600;color:var(--text)}.side{display:grid;gap:14px;align-content:start}.allocation{display:flex;justify-content:space-between;gap:10px;padding:10px 0;border-bottom:1px solid var(--line);font-size:13px}.allocation:last-child{border:0}.allocation span{color:var(--muted)}.edit-grid{display:grid;grid-template-columns:1fr 120px;gap:10px;align-items:center;padding:9px 0;border-bottom:1px solid var(--line)}.edit-grid:last-child{border:0}.edit-grid label{font-size:12px;color:#dce1e8}.edit-grid input{width:100%;background:#0e1218;color:var(--text);border:1px solid var(--line);border-radius:9px;padding:8px;font:inherit;text-align:right}.hint{color:var(--muted);font-size:11px;line-height:1.5}.btn{border:1px solid var(--line);background:#202833;color:var(--text);padding:9px 12px;border-radius:10px;font:inherit;font-size:12px;cursor:pointer}.btn:hover{border-color:#4d806b}.footnote{margin-top:22px;padding:14px 16px;border:1px solid #54462a;background:#211d15;border-radius:13px;color:#d8c69f;font-size:12px}.footnote strong{color:#f2d28d}.tag{font-size:10px;text-transform:uppercase;letter-spacing:.1em;color:var(--yellow);border:1px solid #57482b;border-radius:6px;padding:4px 7px}.empty{color:var(--muted);font-size:12px}
+@media(max-width:760px){.wrap{padding:22px 15px 44px}.top{align-items:flex-start;flex-direction:column}.month{width:100%}.hero{padding:21px}.hero-top{flex-direction:column}.metrics{grid-template-columns:1fr 1fr}.metrics .metric:last-child{grid-column:1/-1}.layout{grid-template-columns:1fr}.section-head{align-items:flex-start;flex-direction:column}.metric-value{font-size:21px}}
+</style>
+</head>
+<body>
+<main class="wrap">
+  <header class="top">
+    <div><div class="eyebrow">Personal finance · Budgeting</div><div class="brand">Financial <span>Control</span></div><div class="sub">Tu presupuesto, bajo control.</div></div>
+    <input class="month" id="month" type="month" value="2026-12" aria-label="Mes de presupuesto">
+  </header>
+
+  <section class="hero">
+    <div class="hero-top">
+      <div><div class="hero-label">Presupuesto disponible</div><div class="hero-value" id="available">$920.000</div><div class="hero-note" id="heroNote">de tu presupuesto mensual</div></div>
+      <div class="pill" id="status"><i class="dot"></i><span>Dentro del presupuesto</span></div>
+    </div>
+    <div class="track"><div class="fill" id="overallFill"></div></div>
+    <div class="track-meta"><span id="spentMeta">Gastado: $280.000</span><span id="usedMeta">23,3% utilizado</span></div>
+  </section>
+
+  <section class="metrics">
+    <article class="metric"><div class="metric-label">Presupuesto total</div><div class="metric-value" id="totalValue">$1.200.000</div><div class="metric-foot">Límite mensual definido</div></article>
+    <article class="metric"><div class="metric-label">Gasto acumulado</div><div class="metric-value" id="spentValue">$280.000</div><div class="metric-foot">Suma de movimientos del mes</div></article>
+    <article class="metric"><div class="metric-label">Proyección de cierre</div><div class="metric-value" id="projectionValue">$868.000</div><div class="metric-foot" id="projectionNote">Estimación al ritmo actual</div></article>
+  </section>
+
+  <div class="section-head"><div><h2>Presupuesto por categoría</h2><p>Compara los límites asignados con los gastos registrados.</p></div><span class="tag">Vista de demostración</span></div>
+  <section class="layout">
+    <div class="category-list" id="categories"></div>
+    <aside class="side">
+      <section class="panel">
+        <h2>Distribución del presupuesto</h2>
+        <div class="allocation"><span>Asignado a categorías</span><strong id="allocated">$1.200.000</strong></div>
+        <div class="allocation"><span>Sin asignar</span><strong id="unallocated">$0</strong></div>
+        <div class="allocation"><span>Gasto sobre presupuesto</span><strong id="overBudget">$0</strong></div>
+        <p class="hint" style="margin:12px 0 0">La suma de los límites por categoría debería mantenerse dentro del presupuesto general. El monto sin asignar funciona como reserva.</p>
+      </section>
+      <section class="panel">
+        <h2>Editar planificación</h2>
+        <div class="edit-grid"><label for="totalBudget">Presupuesto general (CLP)</label><input id="totalBudget" type="number" min="0" step="10000" value="1200000"></div>
+        <div id="budgetInputs"></div>
+        <button class="btn" id="reset" type="button" style="margin-top:13px">Restablecer ejemplo</button>
+        <p class="hint" style="margin:12px 0 0">Puedes modificar los montos para probar escenarios. Estos cambios solo viven en esta vista de demostración y no se guardan en Notion.</p>
+      </section>
+    </aside>
+  </section>
+  <div class="footnote"><strong>Prototipo — datos ilustrativos.</strong> Esta página todavía no consulta tus gastos ni presupuestos reales de Notion. Los límites y gastos son ejemplos para validar el diseño y la lógica antes de conectar las bases definitivas.</div>
+</main>
+<script>
+const initialTotal=1200000;
+const initialCategories=[
+ {name:"Gastos fijos",budget:400000,spent:120000},
+ {name:"Supermercado",budget:220000,spent:65000},
+ {name:"Comidas varias",budget:120000,spent:35000},
+ {name:"Oficina",budget:40000,spent:10000},
+ {name:"Transporte",budget:80000,spent:20000},
+ {name:"Tenis",budget:60000,spent:10000},
+ {name:"Otros",budget:80000,spent:15000},
+ {name:"Otros Nico",budget:50000,spent:3000},
+ {name:"Otros amorcito",budget:50000,spent:2000},
+ {name:"Ahorros",budget:0,spent:0},
+ {name:"Decoración e implementos",budget:100000,spent:0}
+];
+let categories=initialCategories.map(x=>({...x}));
+const money=n=>new Intl.NumberFormat("es-CL",{style:"currency",currency:"CLP",maximumFractionDigits:0}).format(Math.round(n||0));
+const sum=(arr,key)=>arr.reduce((a,x)=>a+(Number(x[key])||0),0);
+function render(){
+ const total=Math.max(0,Number(document.getElementById("totalBudget").value)||0);
+ const spent=sum(categories,"spent"),allocated=sum(categories,"budget"),available=total-spent;
+ const pct=total?spent/total*100:0;
+ const now=new Date(),selected=document.getElementById("month").value;
+ let elapsed=now.getDate(),days=new Date(now.getFullYear(),now.getMonth()+1,0).getDate();
+ if(selected){const [y,m]=selected.split("-").map(Number);days=new Date(y,m,0).getDate();if(y!==now.getFullYear()||m!==now.getMonth()+1)elapsed=(new Date(y,m,0)<new Date(now.getFullYear(),now.getMonth(),1))?days:1;}
+ elapsed=Math.max(1,Math.min(days,elapsed));
+ const projection=spent/elapsed*days;
+ document.getElementById("available").textContent=money(available);
+ document.getElementById("heroNote").textContent=available>=0?"de tu presupuesto mensual":"por sobre tu presupuesto mensual";
+ document.getElementById("totalValue").textContent=money(total);
+ document.getElementById("spentValue").textContent=money(spent);
+ document.getElementById("projectionValue").textContent=money(projection);
+ document.getElementById("projectionNote").textContent="Proyección lineal · "+elapsed+" de "+days+" días";
+ document.getElementById("spentMeta").textContent="Gastado: "+money(spent);
+ document.getElementById("usedMeta").textContent=(pct).toLocaleString("es-CL",{maximumFractionDigits:1})+"% utilizado";
+ document.getElementById("overallFill").style.width=Math.min(100,Math.max(0,pct))+"%";
+ const status=document.getElementById("status");
+ const label=available<0?"Presupuesto excedido":projection>total?"Riesgo de exceder":"Dentro del presupuesto";
+ status.querySelector("span").textContent=label;
+ status.style.color=available<0?"var(--red)":projection>total?"var(--yellow)":"var(--green)";
+ status.style.borderColor=available<0?"#65363b":projection>total?"#5b4b2b":"#315443";
+ status.style.background=available<0?"#321b20":projection>total?"#2c2518":"#173226";
+ document.getElementById("allocated").textContent=money(allocated);
+ document.getElementById("unallocated").textContent=money(total-allocated);
+ document.getElementById("unallocated").className=total-allocated<0?"negative":"";
+ document.getElementById("overBudget").textContent=money(categories.reduce((a,x)=>a+Math.max(0,x.spent-x.budget),0));
+ document.getElementById("categories").innerHTML=categories.map((x,i)=>{
+  const p=x.budget?x.spent/x.budget*100:(x.spent?100:0),left=x.budget-x.spent;
+  const color=p>=100?"var(--red)":p>=80?"var(--yellow)":"var(--green)";
+  return '<article class="category"><div class="cat-head"><div class="cat-name">'+x.name+'</div><div class="cat-numbers">'+money(x.spent)+' / '+money(x.budget)+'</div></div><div class="bar"><i style="width:'+Math.min(100,p)+'%;background:'+color+'"></i></div><div class="cat-foot"><span>'+p.toLocaleString("es-CL",{maximumFractionDigits:1})+'% utilizado</span><strong style="color:'+(left<0?"var(--red)":"var(--text)")+'">'+(left<0?"Exceso: ":"Disponible: ")+money(Math.abs(left))+'</strong></div></article>';
+ }).join("");
+ document.getElementById("budgetInputs").innerHTML=categories.map((x,i)=>'<div class="edit-grid"><label for="budget-'+i+'">'+x.name+'</label><input id="budget-'+i+'" type="number" min="0" step="5000" value="'+x.budget+'" data-index="'+i+'"></div>').join("");
+ document.querySelectorAll("#budgetInputs input").forEach(input=>input.addEventListener("input",e=>{categories[Number(e.target.dataset.index)].budget=Math.max(0,Number(e.target.value)||0);renderKeepFocus(e.target.id,e.target.value)}));
+}
+function renderKeepFocus(id,value){render();const el=document.getElementById(id);if(el){el.focus();el.value=value}}
+document.getElementById("totalBudget").addEventListener("input",render);
+document.getElementById("month").addEventListener("change",render);
+document.getElementById("reset").addEventListener("click",()=>{categories=initialCategories.map(x=>({...x}));document.getElementById("totalBudget").value=initialTotal;render()});
+render();
+</script>
+</body>
+</html>
