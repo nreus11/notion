@@ -6,10 +6,26 @@ function chileMonth(v){const d=new Date(v);if(Number.isNaN(d.getTime()))return "
 function normalize(p){const x=p.properties||{};const dp=x["Fecha del gasto"];return {id:p.id,name:textProp(x["Nombre"])||"Sin nombre",amount:numProp(x["Cantidad CLP"]||x["Cantidad"]),date:dp?.created_time||dp?.date?.start||p.created_time||"",account:textProp(x["Cuenta"]),category:textProp(x["Categoría"])||"Sin categoría",type:textProp(x["Tipo gasto"])||textProp(x["Fórmula"])}}
 async function getExpenses(env){
  if(!env.NOTION_TOKEN||!env.DATABASE_ID)return json({error:"not_configured",message:"Faltan los secretos NOTION_TOKEN y DATABASE_ID en Cloudflare."},503);
+ const headers={"Authorization":"Bearer "+env.NOTION_TOKEN,"Notion-Version":"2025-09-03","Content-Type":"application/json"};
+ const id=encodeURIComponent(env.DATABASE_ID);
+ let sourceId=env.DATABASE_ID;
+ // Primero acepta directamente un data_source_id. Si el secreto contiene un database_id,
+ // obtiene desde la base el data_source_id correspondiente.
+ const sourceCheck=await fetch("https://api.notion.com/v1/data_sources/"+id,{method:"GET",headers});
+ if(!sourceCheck.ok){
+  const sourceError=await sourceCheck.json().catch(()=>({}));
+  if(sourceCheck.status!==404)return json({error:"notion_error",message:sourceError.message||("No se pudo validar el origen de datos (HTTP "+sourceCheck.status+").")},502);
+  const dbResponse=await fetch("https://api.notion.com/v1/databases/"+id,{method:"GET",headers});
+  const db=await dbResponse.json().catch(()=>({}));
+  if(!dbResponse.ok)return json({error:"notion_error",message:db.message||("No se pudo encontrar la base de datos (HTTP "+dbResponse.status+"). Revisa el secreto DATABASE_ID y el acceso de la integración Github.")},502);
+  sourceId=db.data_sources?.[0]?.id;
+  if(!sourceId)return json({error:"notion_error",message:"La base de datos no tiene un origen de datos disponible para consultar."},502);
+ }
  const all=[];let cursor;
  for(let i=0;i<100;i++){
-  const r=await fetch("https://api.notion.com/v1/databases/"+encodeURIComponent(env.DATABASE_ID)+"/query",{method:"POST",headers:{"Authorization":"Bearer "+env.NOTION_TOKEN,"Notion-Version":"2022-06-28","Content-Type":"application/json"},body:JSON.stringify(cursor?{start_cursor:cursor}:{})});
-  const j=await r.json();if(!r.ok)return json({error:"notion_error",message:j.message||("Notion devolvió HTTP "+r.status)},502);
+  const r=await fetch("https://api.notion.com/v1/data_sources/"+encodeURIComponent(sourceId)+"/query",{method:"POST",headers,body:JSON.stringify(cursor?{start_cursor:cursor}:{})});
+  const j=await r.json().catch(()=>({}));
+  if(!r.ok)return json({error:"notion_error",message:j.message||("Notion devolvió HTTP "+r.status)},502);
   all.push(...(j.results||[]));if(!j.has_more)break;cursor=j.next_cursor;if(!cursor)break;
  }
  return all.map(normalize);
