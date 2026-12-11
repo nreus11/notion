@@ -26,6 +26,11 @@ jobs:
           NOTION_TOKEN: ${{ secrets.NOTION_TOKEN }}
           DATABASE_ID: ${{ secrets.DATABASE_ID }}
 
+      - name: Publish budget dashboard prototype
+        run: |
+          mkdir -p site
+          cp templates/presupuesto.html site/presupuesto.html
+
       - name: Deploy to GitHub Pages
         uses: peaceiris/actions-gh-pages@v3
         with:
